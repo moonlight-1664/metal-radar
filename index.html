@@ -4,213 +4,285 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>METAL RADAR — December Releases</title>
+<title>Metal Radar — Weekly Metal Releases</title>
 <style>
-:root{--bg:#09090b;--panel:#151519;--panel2:#1d1d23;--red:#d32635;--muted:#92929e;--white:#f4f1f0}
+:root {
+  --bg:#0b0b0e;
+  --panel:#151519;
+  --red:#c52b36;
+  --text:#f2eeee;
+  --muted:#99949a;
+  --line:#29262c;
+}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--white);font-family:Arial,sans-serif}
-header{padding:42px 6%;background:linear-gradient(120deg,#25090e,#101014 65%,#09090b);border-bottom:1px solid #392027}
-.kicker{color:#ee5865;letter-spacing:4px;font-size:11px;font-weight:bold}
-h1{font-size:clamp(38px,8vw,76px);margin:12px 0 5px;font-weight:1000;letter-spacing:-3px}
-h1 span{color:var(--red)}
-.subtitle{color:#aaa;font-size:13px;letter-spacing:2px}
-main{max-width:1450px;margin:auto;padding:28px 5%}
-.stats{background:var(--panel);padding:20px;border:1px solid #292930;border-radius:12px;margin-bottom:24px}
-.statline{display:flex;justify-content:space-between;align-items:center;gap:12px}
-.number{font-size:26px;font-weight:bold}
-.progress{height:7px;background:#303038;border-radius:10px;margin-top:14px;overflow:hidden}
-.bar{height:100%;width:0;background:var(--red);transition:.3s}
-.controls{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:25px}
-input,select{background:var(--panel);border:1px solid #33333b;color:white;padding:13px;border-radius:7px;font-size:14px}
-#search{flex:1;min-width:190px}
-select{cursor:pointer}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:17px}
-.card{background:var(--panel);border:1px solid #292930;border-radius:10px;overflow:hidden;transition:.2s}
-.card:hover{transform:translateY(-3px);border-color:#71303a}
-.cover{width:100%;aspect-ratio:1;object-fit:cover;background:#202027;display:block}
-.info{padding:13px}
-.artist{font-size:15px;font-weight:bold;margin-bottom:5px}
-.album{font-size:13px;color:#c0bbc0;line-height:1.4;min-height:35px}
-.genre{font-size:10px;color:#a35b63;margin:9px 0}
-.actions{display:flex;gap:7px;margin-top:12px;flex-wrap:wrap}
-.actions a{flex:1;text-align:center;text-decoration:none;padding:9px 5px;border-radius:5px;font-size:11px;font-weight:bold;background:#25252d;color:white}
-.actions a.spotify{background:#176b3a}
-.actions a.bandcamp{background:#24556b}
-.actions a:hover{filter:brightness(1.3)}
-.check{display:flex;align-items:center;gap:8px;margin-top:13px;color:#bbb;font-size:12px;cursor:pointer}
-.check input{accent-color:var(--red);width:17px;height:17px;padding:0}
-.card.done{opacity:.55}
-.card.done .artist{text-decoration:line-through}
-.empty{text-align:center;padding:50px;color:var(--muted);grid-column:1/-1}
-footer{text-align:center;padding:35px;color:#666;font-size:11px}
-@media(max-width:500px){.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.info{padding:10px}.actions{gap:5px}.actions a{font-size:10px}header{padding:30px 5%}}
+body{
+  margin:0;background:var(--bg);color:var(--text);
+  font-family:Arial,Helvetica,sans-serif;
+}
+header{
+  padding:48px 20px 34px;text-align:center;
+  background:linear-gradient(145deg,#260b10,#100e12 65%,#08080a);
+  border-bottom:1px solid #50202a;
+}
+.logo{font-size:clamp(36px,7vw,64px);font-weight:900;letter-spacing:5px}
+.logo span{color:#e33b48}
+.subtitle{color:#b9aeb1;letter-spacing:4px;font-size:11px;margin-top:12px}
+main{max-width:1120px;margin:auto;padding:30px 18px 70px}
+h2{font-size:22px;text-transform:uppercase;letter-spacing:2px}
+h2:before{content:"";display:inline-block;width:4px;height:20px;background:var(--red);margin-right:12px;vertical-align:-3px}
+.panel{
+  background:var(--panel);border:1px solid var(--line);
+  border-radius:12px;padding:22px;margin-bottom:26px;
+}
+label{display:block;color:#c9bec2;font-size:13px;margin:12px 0 7px}
+input{
+  width:100%;padding:13px;border-radius:7px;
+  border:1px solid #39343a;background:#09090c;color:white;
+}
+button{
+  border:0;border-radius:7px;padding:13px 18px;
+  background:var(--red);color:white;font-weight:bold;
+  cursor:pointer;margin-top:14px;
+}
+button:hover{background:#e03a48}
+button:disabled{opacity:.5;cursor:wait}
+#status{color:#d7b6ba;font-size:13px;margin-top:14px}
+.week-title{color:#e6dadd;margin-bottom:18px}
+.grid{
+  display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));
+  gap:18px;
+}
+.album{
+  background:#17161b;border:1px solid #302b32;
+  border-radius:10px;overflow:hidden;
+}
+.album img{width:100%;aspect-ratio:1;object-fit:cover;background:#242127}
+.album-info{padding:14px}
+.artist{font-size:12px;color:#df5b65;font-weight:bold;text-transform:uppercase}
+.album-name{font-size:16px;font-weight:bold;margin:7px 0 12px}
+.links{display:flex;gap:8px;flex-wrap:wrap}
+.links a{
+  text-decoration:none;color:#eee;background:#302a31;
+  border:1px solid #49404a;border-radius:5px;padding:7px 9px;
+  font-size:12px;
+}
+.links a:hover{border-color:var(--red)}
+.archive-item{
+  padding:13px 0;border-bottom:1px solid var(--line);
+  color:#e7dfe2;cursor:pointer;
+}
+.archive-item:hover{color:#ff737d}
+.empty{color:var(--muted);font-size:14px}
+footer{text-align:center;color:#69636a;font-size:12px;padding:28px}
+.hidden{display:none}
+@media(max-width:500px){
+  header{padding:35px 12px}
+  main{padding:22px 12px}
+}
 </style>
 </head>
 <body>
 <header>
-<div class="kicker">THE UNDERGROUND SOUND ARCHIVE</div>
-<h1>METAL <span>RADAR</span></h1>
-<div class="subtitle">NEW RELEASES · DECEMBER 04, 2026</div>
+  <div class="logo">METAL <span>RADAR</span></div>
+  <div class="subtitle">WEEKLY METAL RELEASES</div>
 </header>
+
 <main>
-<section class="stats">
-<div class="statline">
-<div><div class="kicker">YOUR LISTENING PROGRESS</div><div class="number" id="progressText">0 / 60</div></div>
-<div style="text-align:right;color:#aaa;font-size:12px" id="percent">0% completed</div>
-</div>
-<div class="progress"><div class="bar" id="bar"></div></div>
-</section>
-<div class="controls">
-<input id="search" placeholder="Search artist or album...">
-<select id="filter">
-<option value="all">All albums</option>
-<option value="todo">To listen</option>
-<option value="done">Listened</option>
-</select>
-<select id="sort">
-<option value="original">Original order</option>
-<option value="artist">Artist A–Z</option>
-</select>
-</div>
-<div class="grid" id="grid"></div>
+  <section class="panel">
+    <h2>Nouvelle sélection</h2>
+    <p class="empty">Colle le lien de l'article Metalorgie de la semaine pour générer ta sélection.</p>
+    <label for="source">Lien de l'article Metalorgie</label>
+    <input id="source" type="url" placeholder="https://www.metalorgie.com/news/..." />
+    <label for="secret">Clé d'administration</label>
+    <input id="secret" type="password" autocomplete="off" placeholder="Ta clé ADMIN_KEY" />
+    <button id="generate">Générer mon Metal Radar</button>
+    <div id="status" role="status"></div>
+  </section>
+
+  <section>
+    <h2 id="current-heading">Dernière sélection</h2>
+    <p id="week-title" class="week-title"></p>
+    <div id="albums" class="grid">
+      <p class="empty">Chargement des albums…</p>
+    </div>
+  </section>
+
+  <section class="panel" style="margin-top:35px">
+    <h2>Archives hebdomadaires</h2>
+    <div id="archives"><p class="empty">Chargement des archives…</p></div>
+  </section>
 </main>
-<footer>METAL RADAR · BUILT FOR THE LOVE OF HEAVY MUSIC<br>Source: Metalorgie · December 04, 2026</footer>
+
+<footer>METAL RADAR · DISCOVER YOUR NEXT OBSESSION</footer>
+
 <script>
-const albums = [
-["King Buffalo","Doomsayer","Heavy Rock / Stoner"],
-["Pensées Nocturnes","Alignement désastre","Avant-Garde / Black Metal"],
-["King Gizzard & the Lizard Wizard","Entropy","Psyche / Rock"],
-["Hanabie","Umami","Metalcore"],
-["Age of Fire","Empires Fall","Heavy / Thrash"],
-["Alcest","Live At Hellfest 2022","Black / Post Black"],
-["Alice Through the Windshield Glass","Dethlehem II","Deathcore"],
-["Alicia Cordisco","The System Won't Save You From the System","Thrash / Groove"],
-["Amenhotep","Utterances for the Dead","Black Metal"],
-["Apallic","Echoes of Extinction","Prog Death","https://apallic.bandcamp.com/album/echoes-of-extinction"],
-["Arms","I Wish You Were Down Here With Me","Mathcore"],
-["Auralayer","Into the Aura Lair","Stoner Metal"],
-["Aurora View","Rot Star","Alt Rock / Post-Hardcore"],
-["Avulsed","Eminence in Putrescence (2026 Redux)","Death Metal"],
-["Beltez","Beltez","Black / Post-Black"],
-["Bloodlines","A Thousand Generations","Metalcore"],
-["Candor Zealot","Revolt!","Prog Metal"],
-["Catalyst Crime","Acquired Immunity","Symphonic Metal"],
-["Dark Years from Now","Celebration of Dark","Experimental / Prog Death"],
-["Descardo","Norm","Heavy / Stoner"],
-["DMRBR","Forgotten Aether","Black Metal"],
-["Doomnezeu","Dați drumul la cer","Doom","https://doomnezeu.bandcamp.com/album/da-i-drumul-la-cer"],
-["Dreams Of Gray","In The Shadow Of The Storm","Thrash / Death"],
-["Eleine","The Water Taste of Blood","Metal Symphonique"],
-["End of Green","Ashes & Gold","Gothic / Alt Rock"],
-["Eva B","Time for Adventure","Djent"],
-["Hakan","V","Punk Rock / Garage"],
-["Harakiri For The Sky","Reliving The Trauma – Live At Theater Akzent","Post Black"],
-["Haxprocess","Endlessly Flowing Cascades of Grief","Thrash / Death"],
-["Heropass","Heropass","Doom"],
-["HexenOrden","Bound To The Orden","Black Metal"],
-["Humankind","Perfect World","Metalcore"],
-["Infernal Knight","Triumvirate","Death Melo / Black"],
-["Infernalien","Eschatology of Abduction","Death / Black"],
-["Jacob Bredahl","Love/sick","Rock / Folk"],
-["Kanjonin Lapset","Leviathan","Alt Metal / Drone"],
-["Mannkvern","The Harlot's Wake","Black Metal"],
-["Necronautical","The Second Death","Black Metal"],
-["New Vision","Can't Leave With Less","Punk / Emo"],
-["NOWAR","Right Here Right Now","Hardcore"],
-["Omnikoloss","Quantum Fleshdrive","Industrial / Black"],
-["Orkanen","Foretold Signs","Folk Metal"],
-["Örnatorpet","Aedes Aquilae","Dungeon Synth"],
-["Ovacörd","Immortal, So Far. Eternal, For Now.","Prog Metal"],
-["Parkway Drive","Home - Live At The Sydney Opera House","Metalcore"],
-["Qasu","Serpent Of The Invisible","Black / Experimental"],
-["Ruadh","Rising","Atmospheric Folk / Black"],
-["Saarkoth","Terra Mortua","Black Metal","https://saarkothofficial.bandcamp.com/album/terra-mortua"],
-["Sacred Oath","Don't Be Afraid","Heavy / Power / Thrash"],
-["Sanctuarium","Impetuous Behest for Detestable Expulsion","Death Metal"],
-["Sidewinder","Dominion","Stoner"],
-["SIFYN","Self-Encrypted","Metalcore / Post Hardcore"],
-["Slava Zima","Smiarotny","Black / Doom"],
-["Stormruler","Morning Nautical Twilight","Black Metal"],
-["Strength","Schwarzes Herz","Hardcore"],
-["The Death Of Money","Heads Of The Valleys","Sludge / Doom"],
-["Trappist","Gutter Monks","Hardcore / Grindcore"],
-["Vér","A féreg pusztulása","Death Metal"],
-["Witchgöat","Serpent Hordes","Black / Thrash"]
-];
+const WORKER = "https://metal-radar-generator.moonlight1664.workers.dev";
+const OWNER = "moonlight-1664";
+const REPO = "metal-radar";
 
-const storageKey="metal-radar-december-2026";
-let completed={};
-try{completed=JSON.parse(localStorage.getItem(storageKey)||"{}")}catch(e){completed={}}
+const $ = id => document.getElementById(id);
 
-function save(){
- localStorage.setItem(storageKey,JSON.stringify(completed));
- updateProgress();
+function safeUrl(value) {
+  try {
+    const u = new URL(value);
+    return ["https:", "http:"].includes(u.protocol) ? u.href : "";
+  } catch { return ""; }
 }
-function updateProgress(){
- const count=albums.filter((a,i)=>completed[i]).length;
- document.getElementById("progressText").textContent=count+" / "+albums.length;
- document.getElementById("percent").textContent=Math.round(count/albums.length*100)+"% completed";
- document.getElementById("bar").style.width=(count/albums.length*100)+"%";
-}
-function coverUrl(artist,album){
- return "https://itunes.apple.com/search?term="+encodeURIComponent(artist+" "+album)+"&entity=album&limit=5";
-}
-function render(){
- const query=document.getElementById("search").value.toLowerCase();
- const filter=document.getElementById("filter").value;
- const sort=document.getElementById("sort").value;
- let list=albums.map((a,i)=>({...{artist:a[0],album:a[1],genre:a[2],bandcamp:a[3]||"",index:i}}));
- if(sort==="artist")list.sort((a,b)=>a.artist.localeCompare(b.artist));
- list=list.filter(a=>{
-  const match=(a.artist+" "+a.album+" "+a.genre).toLowerCase().includes(query);
-  return match&&(filter==="all"||(filter==="done"&&completed[a.index])||(filter==="todo"&&!completed[a.index]));
- });
- const grid=document.getElementById("grid");
- grid.innerHTML="";
- if(!list.length){grid.innerHTML='<div class="empty">No albums found.</div>';return}
- list.forEach(a=>{
-  const card=document.createElement("article");
-  card.className="card"+(completed[a.index]?" done":"");
-  const cover=document.createElement("img");
-  cover.className="cover";
-  cover.alt="Pochette de "+a.album;
-  cover.loading="lazy";
-  cover.src="https://placehold.co/500x500/17171d/d32635?text="+encodeURIComponent(a.artist);
-  fetch(coverUrl(a.artist,a.album)).then(r=>r.json()).then(data=>{
-   if(data.results&&data.results.length){
-    const exact=data.results.find(x=>(x.artistName||"").toLowerCase().includes(a.artist.toLowerCase().slice(0,8)))||data.results[0];
-    if(exact.artworkUrl100)cover.src=exact.artworkUrl100.replace("100x100bb","600x600bb");
-   }
-  }).catch(()=>{});
-  const info=document.createElement("div");info.className="info";
-  const artist=document.createElement("div");artist.className="artist";artist.textContent=a.artist;
-  const title=document.createElement("div");title.className="album";title.textContent=a.album;
-  const genre=document.createElement("div");genre.className="genre";genre.textContent=a.genre;
-  const actions=document.createElement("div");actions.className="actions";
-  const spotify=document.createElement("a");spotify.className="spotify";spotify.target="_blank";spotify.rel="noopener";spotify.href="https://open.spotify.com/search/"+encodeURIComponent(a.artist+" "+a.album);spotify.textContent="▶ Spotify";
-  actions.appendChild(spotify);
-  if(a.bandcamp){
-   const bc=document.createElement("a");bc.className="bandcamp";bc.target="_blank";bc.rel="noopener";bc.href=a.bandcamp;bc.textContent="Bandcamp";actions.appendChild(bc);
+
+function renderAlbums(data) {
+  const albums = data.albums || [];
+  $("week-title").textContent = data.source
+    ? "Sélection issue de Metalorgie"
+    : "";
+  $("albums").innerHTML = "";
+
+  if (!albums.length) {
+    $("albums").innerHTML = '<p class="empty">Aucun album dans cette sélection.</p>';
+    return;
   }
-  const label=document.createElement("label");label.className="check";
-  const checkbox=document.createElement("input");checkbox.type="checkbox";checkbox.checked=!!completed[a.index];
-  checkbox.addEventListener("change",()=>{
-   completed[a.index]=checkbox.checked;
-   if(!checkbox.checked)delete completed[a.index];
-   card.classList.toggle("done",checkbox.checked);
-   save();
-   render();
-  });
-  label.append(checkbox,document.createTextNode("Album écouté"));
-  info.append(artist,title,genre,actions,label);
-  card.append(cover,info);grid.appendChild(card);
- });
- updateProgress();
+
+  for (const album of albums) {
+    const card = document.createElement("article");
+    card.className = "album";
+
+    const cover = safeUrl(album.cover);
+    if (cover) {
+      const img = document.createElement("img");
+      img.src = cover;
+      img.alt = "Pochette de " + (album.album || album.title || "album");
+      img.loading = "lazy";
+      card.appendChild(img);
+    }
+
+    const info = document.createElement("div");
+    info.className = "album-info";
+
+    const artist = document.createElement("div");
+    artist.className = "artist";
+    artist.textContent = album.artist || "Artiste";
+    info.appendChild(artist);
+
+    const name = document.createElement("div");
+    name.className = "album-name";
+    name.textContent = album.album || album.title || "Album";
+    info.appendChild(name);
+
+    const links = document.createElement("div");
+    links.className = "links";
+
+    for (const [label, url] of [
+      ["Spotify", album.spotify],
+      ["Bandcamp", album.bandcamp],
+      ["Metalorgie", album.metalorgie]
+    ]) {
+      const href = safeUrl(url);
+      if (!href) continue;
+      const a = document.createElement("a");
+      a.href = href;
+      a.target = "_blank";
+      a.rel = "noopener noreferrer";
+      a.textContent = label;
+      links.appendChild(a);
+    }
+
+    info.appendChild(links);
+    card.appendChild(info);
+    $("albums").appendChild(card);
+  }
 }
-document.getElementById("search").addEventListener("input",render);
-document.getElementById("filter").addEventListener("change",render);
-document.getElementById("sort").addEventListener("change",render);
-render();
+
+async function githubJson(path) {
+  const url = `https://raw.githubusercontent.com/${OWNER}/${REPO}/main/${path}`;
+  const response = await fetch(url + "?t=" + Date.now());
+  if (!response.ok) throw new Error("Fichier indisponible : " + path);
+  return response.json();
+}
+
+async function loadArchives() {
+  const index = await githubJson("data/weeks/index.json");
+  const archives = $("archives");
+  archives.innerHTML = "";
+
+  for (const week of index.weeks || []) {
+    const item = document.createElement("div");
+    item.className = "archive-item";
+    item.textContent = week.label || week.id;
+    item.addEventListener("click", async () => {
+      try {
+        const data = await githubJson(`data/weeks/${week.id}.json`);
+        renderAlbums(data);
+        $("current-heading").textContent = week.label || "Sélection";
+        window.scrollTo({top: 0, behavior: "smooth"});
+      } catch (e) {
+        $("status").textContent = e.message;
+      }
+    });
+    archives.appendChild(item);
+  }
+
+  if (!archives.children.length) {
+    archives.innerHTML = '<p class="empty">Aucune archive pour le moment.</p>';
+  }
+}
+
+async function loadLatest() {
+  try {
+    const index = await githubJson("data/weeks/index.json");
+    const first = (index.weeks || [])[0];
+    if (!first) {
+      $("albums").innerHTML = '<p class="empty">Ta première sélection sera bientôt ici.</p>';
+      $("archives").innerHTML = '<p class="empty">Aucune archive pour le moment.</p>';
+      return;
+    }
+    const data = await githubJson(`data/weeks/${first.id}.json`);
+    renderAlbums(data);
+    $("current-heading").textContent = first.label || "Dernière sélection";
+    await loadArchives();
+  } catch {
+    $("albums").innerHTML = '<p class="empty">En attente de la première sélection.</p>';
+    $("archives").innerHTML = '<p class="empty">Les archives apparaîtront ici.</p>';
+  }
+}
+
+$("generate").addEventListener("click", async () => {
+  const sourceUrl = $("source").value.trim();
+  const key = $("secret").value;
+  const button = $("generate");
+
+  if (!sourceUrl || !key) {
+    $("status").textContent = "Merci de renseigner le lien et la clé.";
+    return;
+  }
+
+  button.disabled = true;
+  $("status").textContent = "Génération en cours…";
+
+  try {
+    const result = await fetch(WORKER, {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        "X-Admin-Key": key
+      },
+      body: JSON.stringify({sourceUrl})
+    });
+
+    const data = await result.json();
+    if (!result.ok) throw new Error(data.error || "Erreur de génération.");
+
+    $("status").textContent =
+      `${data.count} albums enregistrés. Actualisation…`;
+    $("secret").value = "";
+    await loadLatest();
+    $("status").textContent = "Metal Radar mis à jour !";
+  } catch (error) {
+    $("status").textContent = error.message;
+  } finally {
+    button.disabled = false;
+  }
+});
+
+loadLatest();
 </script>
 </body>
 </html>
